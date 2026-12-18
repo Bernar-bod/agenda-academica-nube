@@ -1,0 +1,69 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function validTitle(title) {
+      return title is string
+        && title.trim().size >= 1
+        && title.trim().size <= 120;
+    }
+
+    function validStatus(status) {
+      return status in ['pending', 'complete'];
+    }
+
+    function validTask(data, userId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'title', 'status',
+          'dueDate', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'title', 'status',
+          'dueDate', 'createdAt', 'updatedAt'
+        ])
+        && isOwner(userId)
+        && data.id is string
+        && validTitle(data.title)
+        && validStatus(data.status)
+        && data.dueDate is timestamp
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    match /tasks/{taskId} {
+      // El cliente debe filtrar por ownerId; no puede listar todas las tareas.
+      allow read: if isSignedIn()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if validTask(request.resource.data,
+                                 request.resource.data.ownerId);
+
+      // ownerId y id son inmutables: nadie puede "regalar" o secuestrar una tarea.
+      allow update: if isSignedIn()
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.id == resource.data.id
+        && validTask(request.resource.data, request.resource.data.ownerId);
+
+      allow delete: if isSignedIn()
+        && resource.data.ownerId == request.auth.uid;
+    }
+
+    // Cualquier otra colección queda cerrada por defecto.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
