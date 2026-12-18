@@ -8,6 +8,8 @@ import 'package:flutter/foundation.dart'
 
 const _projectId = 'agenda-academica-yaguard';
 const _apiKeyWeb = 'AIzaSyBLgRaoGiPK2Z5WCpbnxTf_fSpvmS0tKFE';
+const _apiKeyAndroid = 'AIzaSyCcYUVMySG7c0F4Rk4akTH1vZpIGdYlYoI';
+const _apiKeyIos = 'AIzaSyCMyxLoItOMbxd9bMZb7De9rrrXu2VOX0U';
 const _appIdWeb = '1:74827531475:web:a83b0e136d3bd070f60026';
 const _appIdAndroid = '1:74827531475:android:9d534be6bbf8bc05f60026';
 const _appIdIos = '1:74827531475:ios:3cfd936a742f4918f60026';
@@ -28,7 +30,13 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: String.fromEnvironment('FIREBASE_API_KEY', defaultValue: _apiKeyWeb),
+    apiKey: String.fromEnvironment(
+      'FIREBASE_ANDROID_API_KEY',
+      defaultValue: String.fromEnvironment(
+        'FIREBASE_API_KEY',
+        defaultValue: _apiKeyAndroid,
+      ),
+    ),
     appId: String.fromEnvironment('FIREBASE_APP_ID', defaultValue: _appIdAndroid),
     messagingSenderId: String.fromEnvironment(
       'FIREBASE_MESSENGER_SENDER_ID',
@@ -45,7 +53,13 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: String.fromEnvironment('FIREBASE_API_KEY', defaultValue: _apiKeyWeb),
+    apiKey: String.fromEnvironment(
+      'FIREBASE_IOS_API_KEY',
+      defaultValue: String.fromEnvironment(
+        'FIREBASE_API_KEY',
+        defaultValue: _apiKeyIos,
+      ),
+    ),
     appId: String.fromEnvironment('FIREBASE_IOS_APP_ID', defaultValue: _appIdIos),
     messagingSenderId: String.fromEnvironment(
       'FIREBASE_MESSENGER_SENDER_ID',
