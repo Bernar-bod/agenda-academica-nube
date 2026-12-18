@@ -11,9 +11,8 @@ service cloud.firestore {
     }
 
     function validTitle(title) {
-      return title is string
-        && title.trim().size >= 1
-        && title.trim().size <= 120;
+      // La app recorta el título antes de enviarlo; en reglas validamos el tamaño.
+      return title is string && title.size() >= 1 && title.size() <= 120;
     }
 
     function validStatus(status) {

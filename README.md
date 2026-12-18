@@ -19,7 +19,7 @@ se guardan en la caché local y se sincronizan al recuperar la red.
 | `lib/features/auth/` | Repositorio y pantalla de inicio de sesión |
 | `lib/features/tasks/` | Modelo `Task`, repositorio Firestore, listado y formulario |
 | `firestore.rules` | Autorización y validación **en el servidor** |
-| `test/` | Pruebas unitarias y de widgets (15 pruebas) |
+| `test/` | Pruebas unitarias y de widgets (17 pruebas, incluida conectividad) |
 | `test/rules/` | Pruebas de reglas con el emulador de Firebase |
 | `EVIDENCIAS.md` | Matriz para registrar el resultado real de las 6 pruebas |
 | `presentacion/` | Generador del archivo `.pptx` |
@@ -55,7 +55,8 @@ son inmutables en una actualización. Cualquier otra colección queda cerrada.
    También puedes copiar `firestore.rules` en la pestaña *Rules* de la consola.
 4. En **Authentication → Users**, crea dos cuentas de prueba:
    `estudianteA@ejemplo.com` y `estudianteB@ejemplo.com` (contraseña de al menos 6 caracteres).
-5. Edita `.firebaserc` con el ID de tu proyecto.
+5. Edita `.firebaserc` con el ID de tu proyecto (el valor `demo-agenda` es solo el
+   placeholder válido para emuladores).
 6. Ejecuta la app inyectando la configuración **pública** de Firebase con `dart-define`:
 
    ```bash
@@ -87,12 +88,38 @@ son inmutables en una actualización. Cualquier otra colección queda cerrada.
 - Al volver la red se llama a `waitForPendingWrites()` para esperar la confirmación.
 - La sesión de Firebase Auth persiste entre aperturas de la app.
 
+## Modo pruebas con emuladores (sin cuenta real)
+
+La app puede conectarse a los emuladores de Auth y Firestore con un flag:
+
+```bash
+npx firebase emulators:start --only auth,firestore
+flutter run -d chrome \
+  --dart-define=USE_EMULATOR=true \
+  --dart-define=FIREBASE_PROJECT_ID=demo-agenda \
+  --dart-define=FIREBASE_API_KEY=demo-api-key \
+  --dart-define=FIREBASE_APP_ID=1:123:web:abc \
+  --dart-define=FIREBASE_MESSENGER_SENDER_ID=123456789 \
+  --dart-define=FIREBASE_STORAGE_BUCKET=demo-agenda.appspot.com
+```
+
+En la UI del emulador (`http://127.0.0.1:8086`) puedes crear los dos usuarios de
+prueba y ver los documentos escritos, sin necesitar credenciales reales.
+
 ## Comandos de verificación
 
 ```bash
 flutter analyze
 flutter test
 npm install && npm run test:rules   # usa el emulador; requiere Java
+```
+
+En esta máquina, el `java.exe` del PATH es un atajo roto; antes de correr las
+pruebas de reglas usa:
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
+$env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 ```
 
 ## Seguridad

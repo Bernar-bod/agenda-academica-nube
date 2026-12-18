@@ -361,8 +361,8 @@ add_table(s, [
     ["Cerrar y abrir la app", "Recupera tareas", "Pendiente de ejecutar"],
 ], 0.7, 1.65, [4.4, 4.1, 3.0], 0.58, 13, True)
 add_card(s, 0.7, 6.05, 11.9, 0.85, "Verificación automatizada",
-         "flutter analyze: sin errores · flutter test: 15/15 pruebas · reglas con emulador: "
-         "npm run test:rules", LIGHT, PRIMARY, 13)
+         "flutter analyze: sin errores · flutter test: 17/17 · reglas con emulador: 10/10",
+         LIGHT, PRIMARY, 13)
 
 # 12 — Reflexión
 s = new_slide("Reflexión técnica", "Preguntas del enunciado")

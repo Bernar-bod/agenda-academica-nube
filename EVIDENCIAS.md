@@ -18,8 +18,8 @@
 | Prueba | Resultado |
 | --- | --- |
 | `flutter analyze` | Sin errores |
-| `flutter test` (15 pruebas: validaciones, modelo, login, listado, formulario) | Todas pasan |
-| Pruebas de reglas con emulador (`npm run test:rules`) | Ejecutar en tu máquina con Java |
+| `flutter test` (17 pruebas: validaciones, modelo, login, listado, formulario, conectividad) | 17/17 pasan |
+| Pruebas de reglas con emulador (`npm run test:rules`, Java 21) | 10/10 pasan |
 
 ## Plantilla de incidencia
 

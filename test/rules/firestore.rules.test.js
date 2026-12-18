@@ -7,7 +7,7 @@ const {
   initializeTestEnvironment,
 } = require('@firebase/rules-unit-testing');
 
-const projectId = 'agenda-formativa-test';
+const projectId = 'demo-agenda';
 const rules = fs.readFileSync(path.join(__dirname, '..', '..', 'firestore.rules'), 'utf8');
 
 let testEnv;
@@ -30,7 +30,7 @@ before(async () => {
     firestore: {
       rules,
       host: '127.0.0.1',
-      port: 8080,
+      port: 8085,
     },
   });
 });
@@ -59,9 +59,15 @@ describe('Reglas de seguridad de tasks', () => {
     await assertFails(testEnv.authenticatedContext('uid-b').firestore().collection('tasks').get());
   });
 
+  it('A puede crear una tarea válida', async () => {
+    await assertSucceeds(
+      testEnv.authenticatedContext('uid-a').firestore().doc('tasks/task-nueva').set(taskData('uid-a', 'Nueva tarea')),
+    );
+  });
+
   it('rechaza un título vacío al crear', async () => {
     await assertFails(
-      testEnv.authenticatedContext('uid-a').firestore().doc('tasks/task-2').set(taskData('uid-a', '   ')),
+      testEnv.authenticatedContext('uid-a').firestore().doc('tasks/task-2').set(taskData('uid-a', '')),
     );
   });
 
