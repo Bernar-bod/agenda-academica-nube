@@ -18,7 +18,7 @@ BORDER = RGBColor(0xD8, 0xDE, 0xEC)
 FONT = "Aptos"
 MONO = "Consolas"
 
-REPO = "https://github.com/TU-USUARIO/agenda-academica-nube"
+REPO = "https://github.com/Bernar-bod/agenda-academica-nube"
 
 prs = Presentation()
 prs.slide_width = Inches(13.333)

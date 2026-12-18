@@ -5,8 +5,8 @@ Aplicación móvil Flutter que gestiona tareas académicas en **Cloud Firestore*
 únicamente sus propias tareas, y puede seguir creando tareas sin conexión: los cambios
 se guardan en la caché local y se sincronizan al recuperar la red.
 
-> **Enlace del repositorio:** `https://github.com/TU-USUARIO/agenda-academica-nube`
-> (reemplázalo por tu URL real; el presentador debe pegarlo también en el `.pptx`).
+> **Enlace del repositorio:** `https://github.com/Bernar-bod/agenda-academica-nube`
+> (el mismo enlace está en la presentación `.pptx`).
 
 ## Contenido
 
@@ -108,5 +108,5 @@ npm install && npm run test:rules   # usa el emulador; requiere Java
 
 - Presentación: `presentacion/Agenda_Academica_Nube.pptx` (generada con
   `python presentacion/generar_presentacion.py`).
-- Repositorio: este directorio inicializado con Git; subir al enlace indicado arriba.
+- Repositorio: este directorio ya está subido al enlace indicado arriba.
 - Evidencias reales: completar `EVIDENCIAS.md` y guardar capturas en `evidencias/`.
