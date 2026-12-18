@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "demo-agenda"
+    "default": "agenda-academica-yaguard",
+    "demo": "demo-agenda"
   }
 }

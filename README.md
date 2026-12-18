@@ -5,8 +5,9 @@ Aplicación móvil Flutter que gestiona tareas académicas en **Cloud Firestore*
 únicamente sus propias tareas, y puede seguir creando tareas sin conexión: los cambios
 se guardan en la caché local y se sincronizan al recuperar la red.
 
-> **Enlace del repositorio:** `https://github.com/Bernar-bod/agenda-academica-nube`
-> (el mismo enlace está en la presentación `.pptx`).
+> **Repositorio:** https://github.com/Bernar-bod/agenda-academica-nube  
+> **Proyecto Firebase:** `agenda-academica-yaguard` (región `europe-west1`)  
+> **Consola:** https://console.firebase.google.com/project/agenda-academica-yaguard/overview
 
 ## Contenido
 
@@ -18,6 +19,7 @@ se guardan en la caché local y se sincronizan al recuperar la red.
 | `lib/core/` | Tema, validaciones y banner de conectividad |
 | `lib/features/auth/` | Repositorio y pantalla de inicio de sesión |
 | `lib/features/tasks/` | Modelo `Task`, repositorio Firestore, listado y formulario |
+| `lib/firebase_options.dart` | Config pública del proyecto (sin secretos) |
 | `firestore.rules` | Autorización y validación **en el servidor** |
 | `test/` | Pruebas unitarias y de widgets (17 pruebas, incluida conectividad) |
 | `test/rules/` | Pruebas de reglas con el emulador de Firebase |
@@ -41,42 +43,59 @@ Colección opcional `users/{uid}` para el perfil. Las reglas exigen
 `ownerId == request.auth.uid` para leer, crear, actualizar y borrar; `ownerId` e `id`
 son inmutables en una actualización. Cualquier otra colección queda cerrada.
 
-## Puesta en marcha (sin credenciales secretas en el repo)
+## Proyecto Firebase ya configurado
 
-1. Crea un proyecto en [Firebase Console](https://console.firebase.google.com/).
-2. Activa **Authentication → Sign-in method → Correo electrónico/contraseña**.
-3. Crea la base de datos **Cloud Firestore** y publica las reglas:
+El proyecto `agenda-academica-yaguard` ya fue creado con:
 
-   ```bash
-   npm install
-   npx firebase deploy --only firestore:rules --project TU-PROYECTO-FIREBASE
-   ```
+- Apps registradas: **Web**, **Android** (`com.ejemplo.agenda_academica`) e **iOS**
+  (`com.ejemplo.agendaAcademica`).
+- Base de datos **Cloud Firestore** en `europe-west1`, con `firestore.rules` y
+  `firestore.indexes.json` desplegados.
+- Proveedor **Correo electrónico/contraseña** activado en Authentication.
+- Cuentas de prueba:
 
-   También puedes copiar `firestore.rules` en la pestaña *Rules* de la consola.
-4. En **Authentication → Users**, crea dos cuentas de prueba:
-   `estudianteA@ejemplo.com` y `estudianteB@ejemplo.com` (contraseña de al menos 6 caracteres).
-5. Edita `.firebaserc` con el ID de tu proyecto (el valor `demo-agenda` es solo el
-   placeholder válido para emuladores).
-6. Ejecuta la app inyectando la configuración **pública** de Firebase con `dart-define`:
+  | Cuenta | Correo | Contraseña |
+  | --- | --- | --- |
+  | Estudiante A | `estudianteA@ejemplo.com` | `Agenda2026!` |
+  | Estudiante B | `estudianteB@ejemplo.com` | `Agenda2026!` |
 
-   ```bash
-   flutter run \
-     --dart-define=FIREBASE_API_KEY=TU_API_KEY \
-     --dart-define=FIREBASE_APP_ID=TU_APP_ID \
-     --dart-define=FIREBASE_WEB_APP_ID=TU_WEB_APP_ID \
-     --dart-define=FIREBASE_IOS_APP_ID=TU_IOS_APP_ID \
-     --dart-define=FIREBASE_IOS_CLIENT_ID=TU_IOS_CLIENT_ID \
-     --dart-define=FIREBASE_PROJECT_ID=TU_PROYECTO \
-     --dart-define=FIREBASE_MESSENGER_SENDER_ID=TU_SENDER_ID \
-     --dart-define=FIREBASE_STORAGE_BUCKET=TU_BUCKET.appspot.com \
-     --dart-define=FIREBASE_AUTH_DOMAIN=TU_PROYECTO.firebaseapp.com
-   ```
+> Las contraseñas son solo de cuentas de prueba de la actividad, no secretos de producción.
 
-   En Android coloca además `google-services.json` en `android/app/`; en iOS,
-   `GoogleService-Info.plist` en `ios/Runner/` y añádelo al target en Xcode.
-   Alternativamente ejecuta `flutterfire configure`: genera los archivos nativos y
-   reemplaza `lib/firebase_options.dart`. Estos valores de cliente **no son secretos**;
-   lo que nunca debe subirse es una clave de cuenta de servicio ni contraseñas reales.
+## Ejecutar la app
+
+La configuración pública de Firebase ya está en `lib/firebase_options.dart`, así que no
+hace falta pasar `dart-define` para usar el proyecto real:
+
+```bash
+flutter pub get
+flutter run -d chrome
+```
+
+También puedes ejecutar en Windows o en un dispositivo Android conectado:
+
+```bash
+flutter run -d windows
+flutter run
+```
+
+Si quieres apuntar a otro proyecto, sobreescribe los valores con `dart-define`:
+
+```bash
+flutter run -d chrome \
+  --dart-define=FIREBASE_API_KEY=TU_API_KEY \
+  --dart-define=FIREBASE_APP_ID=TU_APP_ID \
+  --dart-define=FIREBASE_WEB_APP_ID=TU_WEB_APP_ID \
+  --dart-define=FIREBASE_IOS_APP_ID=TU_IOS_APP_ID \
+  --dart-define=FIREBASE_PROJECT_ID=TU_PROYECTO \
+  --dart-define=FIREBASE_MESSENGER_SENDER_ID=TU_SENDER_ID \
+  --dart-define=FIREBASE_STORAGE_BUCKET=TU_BUCKET.appspot.com \
+  --dart-define=FIREBASE_AUTH_DOMAIN=TU_PROYECTO.firebaseapp.com
+```
+
+Los valores de configuración de un cliente Firebase **no son secretos**. Lo que nunca
+debe subirse es una clave de cuenta de servicio ni contraseñas reales. Por eso los
+archivos nativos (`google-services.json`, `GoogleService-Info.plist`) están ignorados
+en Git; la app usa las opciones pasadas desde Dart.
 
 ## Conectividad
 
@@ -88,12 +107,10 @@ son inmutables en una actualización. Cualquier otra colección queda cerrada.
 - Al volver la red se llama a `waitForPendingWrites()` para esperar la confirmación.
 - La sesión de Firebase Auth persiste entre aperturas de la app.
 
-## Modo pruebas con emuladores (sin cuenta real)
-
-La app puede conectarse a los emuladores de Auth y Firestore con un flag:
+## Modo pruebas con emuladores (sin proyecto real)
 
 ```bash
-npx firebase emulators:start --only auth,firestore
+npx firebase emulators:start --only auth,firestore --project demo
 flutter run -d chrome \
   --dart-define=USE_EMULATOR=true \
   --dart-define=FIREBASE_PROJECT_ID=demo-agenda \
@@ -103,8 +120,8 @@ flutter run -d chrome \
   --dart-define=FIREBASE_STORAGE_BUCKET=demo-agenda.appspot.com
 ```
 
-En la UI del emulador (`http://127.0.0.1:8086`) puedes crear los dos usuarios de
-prueba y ver los documentos escritos, sin necesitar credenciales reales.
+En la UI del emulador (`http://127.0.0.1:8086`) puedes crear usuarios y ver los
+documentos escritos, sin tocar el proyecto real.
 
 ## Comandos de verificación
 
@@ -128,7 +145,7 @@ $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
   `firestore.rules` y se comprueba con `test/rules/`.
 - Las reglas validan tipo y longitud del título, estados permitidos y tipos de fecha.
 - La consulta del cliente filtra por `ownerId`, requisito de las reglas de lectura.
-- Sin secretos: la configuración se inyecta por `dart-define` y los archivos nativos de
+- Sin secretos: la configuración es pública/inyectable y los archivos nativos de
   configuración se ignoran en Git.
 
 ## Entregables de la actividad

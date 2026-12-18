@@ -21,6 +21,22 @@
 | `flutter test` (17 pruebas: validaciones, modelo, login, listado, formulario, conectividad) | 17/17 pasan |
 | Pruebas de reglas con emulador (`npm run test:rules`, Java 21) | 10/10 pasan |
 
+## Verificación real en `agenda-academica-yaguard` (18/12/2026)
+
+Ejecutada con las credenciales reales de las cuentas de prueba contra Firestore:
+
+| Acción | Resultado real |
+| --- | --- |
+| Iniciar sesión como estudiante A | Correcto (`FS1DQLgFzMSfCM8MDfIC5KA1eBl2`) |
+| Iniciar sesión como estudiante B | Correcto (`Qtk3iFaut3hEOk7ljEOlP0MSZPF3`) |
+| A crea `tasks/verificacion-reglas` con su `ownerId` | Correcto |
+| A lee su propio documento | Correcto |
+| B intenta leer el documento de A | **Rechazado por el servidor (HTTP 403)** |
+| A elimina el documento de prueba | Correcto |
+
+Conclusión: las reglas publicadas funcionan en el proyecto real, no solo en el
+emulador. El documento de prueba se borró después de la verificación.
+
 ## Plantilla de incidencia
 
 - **Prueba afectada:**

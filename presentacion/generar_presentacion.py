@@ -237,7 +237,8 @@ add_table(s, [
 add_card(s, 0.7, 5.0, 11.9, 1.5, "Servicios necesarios",
          "Firebase Authentication (correo/contraseña) · Cloud Firestore (datos) · "
          "Security Rules (autorización) · connectivity_plus (aviso de red) · "
-         "Emulador y pruebas (calidad).", LIGHT, PRIMARY, 15)
+         "Emulador y pruebas (calidad). Proyecto: agenda-academica-yaguard "
+         "(europe-west1).", LIGHT, PRIMARY, 14)
 
 # 5 — SQL vs NoSQL
 s = new_slide("SQL o NoSQL: decisión justificada",
@@ -361,8 +362,8 @@ add_table(s, [
     ["Cerrar y abrir la app", "Recupera tareas", "Pendiente de ejecutar"],
 ], 0.7, 1.65, [4.4, 4.1, 3.0], 0.58, 13, True)
 add_card(s, 0.7, 6.05, 11.9, 0.85, "Verificación automatizada",
-         "flutter analyze: sin errores · flutter test: 17/17 · reglas con emulador: 10/10",
-         LIGHT, PRIMARY, 13)
+         "flutter analyze: sin errores · flutter test: 17/17 · reglas con emulador: "
+         "10/10 · en proyecto real: A escribe/lee, B recibe 403", LIGHT, PRIMARY, 12)
 
 # 12 — Reflexión
 s = new_slide("Reflexión técnica", "Preguntas del enunciado")
@@ -391,7 +392,7 @@ add_card(s, 0.9, 2.7, 11.5, 1.5, "Repositorio GitHub (sin secretos)",
          REPO, LIGHT, PRIMARY, 17)
 add_card(s, 0.9, 4.45, 11.5, 1.5, "Presentación y demo",
          "Justificación · modelo de datos · reglas · CRUD · pruebas reales · reflexión. "
-         "Exposición en clases con demostración en emulador.", LIGHT, PRIMARY, 15)
+         "Demo con el proyecto real agenda-academica-yaguard.", LIGHT, PRIMARY, 15)
 add_text(s, 0.95, 6.3, 11.5, 0.5, "¿Preguntas?", 22, True, SECONDARY)
 
 output = Path(__file__).resolve().parent / "Agenda_Academica_Nube.pptx"
