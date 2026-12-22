@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
 import 'firebase_options.dart';
@@ -53,7 +54,7 @@ Future<void> main() async {
       cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
     );
 
-    runApp(const App());
+    runApp(const ProviderScope(child: App()));
   } catch (error, stack) {
     debugPrint('Error al iniciar: $error\n$stack');
     runApp(_StartupErrorApp(error: error, stackTrace: stack));
