@@ -1,8 +1,9 @@
-import 'dart:async';
+﻿import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../app/providers.dart';
@@ -39,6 +40,14 @@ class _TaskFormPageState extends ConsumerState<TaskFormPage> {
     if (picked != null && mounted) setState(() => _dueDate = picked);
   }
 
+  void _goBack() {
+    if (Navigator.of(context).canPop()) {
+      Navigator.of(context).pop();
+    } else {
+      context.go('/');
+    }
+  }
+
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     final uid = ref.read(authStateProvider).value?.uid;
@@ -67,14 +76,12 @@ class _TaskFormPageState extends ConsumerState<TaskFormPage> {
         await save.timeout(const Duration(seconds: 10));
       }
       if (!mounted) return;
-      Navigator.of(context).maybePop();
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(
-          content: Text(offline
-              ? 'Tarea guardada localmente. Se sincronizará al recuperar conexión.'
-              : 'Tarea creada correctamente'),
-        ),
-      );
+      final messenger = ScaffoldMessenger.maybeOf(context);
+      final message = offline
+          ? 'Tarea guardada localmente. Se sincronizará al recuperar conexión.'
+          : 'Tarea creada correctamente';
+      _goBack();
+      messenger?.showSnackBar(SnackBar(content: Text(message)));
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
@@ -142,7 +149,7 @@ class _TaskFormPageState extends ConsumerState<TaskFormPage> {
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     key: const Key('boton_volver_tareas'),
-                    onPressed: () => Navigator.of(context).maybePop(),
+                    onPressed: _goBack,
                     icon: const Icon(Icons.arrow_back),
                     label: const Text('Volver a mis tareas'),
                   ),
