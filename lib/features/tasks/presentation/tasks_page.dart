@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'dart:async';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -59,17 +61,28 @@ class TasksPage extends ConsumerWidget {
 
     final tasksAsync = ref.watch(tasksProvider(user.uid));
     final repository = ref.read(taskRepositoryProvider);
+    final offline =
+        ref.watch(connectivityProvider).value == ConnectivityResult.none;
 
     Future<void> toggle(Task task) async {
       try {
-        await repository.setComplete(
+        final op = repository.setComplete(
           taskId: task.id,
           ownerId: user.uid,
           complete: !task.isComplete,
         );
+        if (offline) {
+          unawaited(op.catchError((Object _) {}));
+        } else {
+          await op.timeout(const Duration(seconds: 10));
+        }
       } catch (error) {
         if (!context.mounted) return;
-        _message(context, 'No se pudo actualizar la tarea: $error', isError: true);
+        _message(
+          context,
+          'No se pudo actualizar la tarea: $error',
+          isError: true,
+        );
       }
     }
 
@@ -77,7 +90,12 @@ class TasksPage extends ConsumerWidget {
       final confirmed = await _confirmDelete(context);
       if (confirmed != true || !context.mounted) return;
       try {
-        await repository.deleteTask(taskId: task.id, ownerId: user.uid);
+        final op = repository.deleteTask(taskId: task.id, ownerId: user.uid);
+        if (offline) {
+          unawaited(op.catchError((Object _) {}));
+        } else {
+          await op.timeout(const Duration(seconds: 10));
+        }
       } catch (error) {
         if (!context.mounted) return;
         _message(context, 'No se pudo eliminar la tarea: $error', isError: true);

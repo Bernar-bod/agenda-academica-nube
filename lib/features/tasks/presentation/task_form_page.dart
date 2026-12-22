@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -52,11 +54,18 @@ class _TaskFormPageState extends ConsumerState<TaskFormPage> {
     setState(() => _saving = true);
 
     try {
-      await ref.read(taskRepositoryProvider).createTask(
+      final save = ref.read(taskRepositoryProvider).createTask(
             ownerId: uid,
             title: _titleController.text,
             dueDate: _dueDate,
           );
+      if (offline) {
+        // Firestore encola la escritura en caché local; el Future puede no
+        // completarse hasta que vuelva la red, así que no bloqueamos la UI.
+        unawaited(save.catchError((Object _) {}));
+      } else {
+        await save.timeout(const Duration(seconds: 10));
+      }
       if (!mounted) return;
       Navigator.of(context).maybePop();
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
