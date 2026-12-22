@@ -132,13 +132,21 @@ class _TaskFormPageState extends ConsumerState<TaskFormPage> {
                 const SizedBox(height: 32),
                 if (_saving)
                   const Center(child: CircularProgressIndicator())
-                else
+                else ...[
                   ElevatedButton.icon(
                     key: const Key('boton_guardar'),
                     onPressed: _save,
                     icon: const Icon(Icons.save_outlined),
                     label: const Text('Guardar tarea'),
                   ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    key: const Key('boton_volver_tareas'),
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    icon: const Icon(Icons.arrow_back),
+                    label: const Text('Volver a mis tareas'),
+                  ),
+                ],
                 const SizedBox(height: 16),
                 const Text(
                   'Si no hay red, la tarea se guarda en la caché local y se '
