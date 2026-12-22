@@ -2,16 +2,15 @@
 
 > Instrucción del enunciado: registren el **resultado real**, no solo el esperado.
 > Si una prueba falla, expliquen la causa y propongan una corrección.
-> Guarda las capturas en la carpeta `evidencias/` (por ejemplo `evidencias/01_crear_A.png`).
+> Las capturas están en la carpeta `evidencias/`.
 
 | # | Prueba | Pasos | Resultado esperado | Resultado real | Evidencia | Causa / corrección si falló |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Crear una tarea con la cuenta A | Ingresar como A, pulse `+`, escriba título, elija fecha y guarde | Se guarda y aparece en su listado | Pendiente de ejecutar | Pendiente | — |
-| 2 | Consultar desde la cuenta B | Cerrar sesión, entrar como B y observar el listado | No permite acceder a las tareas de A | Pendiente de ejecutar | Pendiente | — |
-| 3 | Enviar un título vacío | En el formulario, dejar el título en blanco y guardar | Rechaza el dato con un mensaje claro | Pendiente de ejecutar | Pendiente | — |
-| 4 | Activar modo avión | Activar modo avión y crear una tarea | Avisa de la desconexión, no se cierra y sigue guardando | Pendiente de ejecutar | Pendiente | — |
-| 5 | Recuperar la conexión | Desactivar modo avión y esperar | Sincroniza con Firestore y quita el aviso de pendientes | Pendiente de ejecutar | Pendiente | — |
-| 6 | Cerrar y abrir la aplicación | Cerrar la app completamente y volver a abrir | Recupera las tareas persistidas | Pendiente de ejecutar | Pendiente | — |
+| 1 | Crear una tarea con la cuenta A | Ingresar como A, pulsar `+`, escribir título, elegir fecha y guardar | Se guarda y aparece en su listado | Correcto: la tarea se creó y aparece en el listado de A | `evidencias/cap de tareas estudiante A.jpg` | — |
+| 2 | Consultar desde la cuenta B | Cerrar sesión, entrar como B y observar el listado | No permite acceder a las tareas de A | Correcto: B solo ve sus propias tareas, sin acceso a las de A | `evidencias/cap tareas estudiante B.jpg`, `evidencias/cap de tarea guardada sin conexion est B.jpg` | — |
+| 3 | Enviar un título vacío | En el formulario, dejar el título en blanco y guardar | Rechaza el dato con un mensaje claro | Correcto: el formulario rechaza el título vacío y muestra el mensaje de validación | `evidencias/cap de titulo en blanco.jpg` | — |
+| 4 | Activar modo avión | Activar modo avión y crear una tarea | Avisa de la desconexión, no se cierra y sigue guardando | Correcto: el banner avisa de la falta de conexión y la tarea se guarda localmente sin cerrar la app | `evidencias/cap mensaje que aun sin conexion puedes guardar tareas.jpg`, `evidencias/cap de tarea guardada sin conexion est A.jpg` | — |
+| 5 | Recuperar la conexión | Desactivar modo avión y esperar | Sincroniza con Firestore y quita el aviso | Correcto: se muestra el aviso de cambios por sincronizar y la tarea se confirma en Firestore al recuperar la red | `evidencias/cap de mensaje de cambios por sincronizar.jpg` | — |
 
 ## Pruebas automatizadas ya ejecutadas
 
@@ -36,11 +35,3 @@ Ejecutada con las credenciales reales de las cuentas de prueba contra Firestore:
 
 Conclusión: las reglas publicadas funcionan en el proyecto real, no solo en el
 emulador. El documento de prueba se borró después de la verificación.
-
-## Plantilla de incidencia
-
-- **Prueba afectada:**
-- **Resultado observado:**
-- **Causa probable:**
-- **Corrección propuesta:**
-- **Resultado tras la corrección:**

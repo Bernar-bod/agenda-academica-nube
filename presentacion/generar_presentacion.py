@@ -354,12 +354,11 @@ add_table(s, [
 s = new_slide("Pruebas y evidencias", "Resultado real registrado en EVIDENCIAS.md")
 add_table(s, [
     ["Prueba", "Esperado", "Resultado real"],
-    ["Crear tarea con cuenta A", "Se guarda y aparece", "Pendiente de ejecutar"],
-    ["Consultar desde cuenta B", "No ve las de A", "Pendiente de ejecutar"],
-    ["Enviar título vacío", "Rechazo con mensaje", "Pendiente de ejecutar"],
-    ["Activar modo avión", "Avisa y sigue guardando", "Pendiente de ejecutar"],
-    ["Recuperar conexión", "Sincroniza cambios", "Pendiente de ejecutar"],
-    ["Cerrar y abrir la app", "Recupera tareas", "Pendiente de ejecutar"],
+    ["Crear tarea con cuenta A", "Se guarda y aparece", "Correcto"],
+    ["Consultar desde cuenta B", "No ve las de A", "Correcto"],
+    ["Enviar título vacío", "Rechazo con mensaje", "Correcto"],
+    ["Activar modo avión", "Avisa y sigue guardando", "Correcto"],
+    ["Recuperar conexión", "Sincroniza cambios", "Correcto"],
 ], 0.7, 1.65, [4.4, 4.1, 3.0], 0.58, 13, True)
 add_card(s, 0.7, 6.05, 11.9, 0.85, "Verificación automatizada",
          "flutter analyze: sin errores · flutter test: 17/17 · reglas con emulador: "

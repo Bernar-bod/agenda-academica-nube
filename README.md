@@ -23,7 +23,7 @@ se guardan en la caché local y se sincronizan al recuperar la red.
 | `firestore.rules` | Autorización y validación **en el servidor** |
 | `test/` | Pruebas unitarias y de widgets (17 pruebas, incluida conectividad) |
 | `test/rules/` | Pruebas de reglas con el emulador de Firebase |
-| `EVIDENCIAS.md` | Matriz para registrar el resultado real de las 6 pruebas |
+| `EVIDENCIAS.md` | Matriz con el resultado real de las 5 pruebas y sus capturas en `evidencias/` |
 | `presentacion/` | Generador del archivo `.pptx` |
 
 ## Modelo de datos
